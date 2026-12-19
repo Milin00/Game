@@ -15,37 +15,38 @@ public class Move : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        // âÒì]
-        float rad = 0.0f;
-        if (Input.GetKey(KeyCode.W))
-        {
-            rad = -2.0f;
-        }
-        else if (Input.GetKey(KeyCode.S))
-        {
-            rad = 2.0f;
-        }
-        // âÒì]çsóÒ
-        Matrix4x4 rotMatrix = Matrix4x4.Rotate(Quaternion.Euler(rad, 0, 0));
-
         // ïΩçsà⁄ìÆ
         Vector3 vec = new Vector3();
-        if (Input.GetKey(KeyCode.UpArrow))
+        if (Input.GetKey(KeyCode.W))
         {
             vec.z = 0.5f;
         }
-        if (Input.GetKey(KeyCode.DownArrow))
+        if (Input.GetKey(KeyCode.S))
         {
             vec.z = -0.5f;
         }
-        if (Input.GetKey(KeyCode.RightArrow))
+        // âÒì]
+        float rad = 0.0f;
+        float lad = 0.0f;
+        if (Input.GetKey(KeyCode.UpArrow))
         {
-            vec.x = 0.5f;
+            rad = -2.0f;
         }
-        if (Input.GetKey(KeyCode.LeftArrow))
+        if (Input.GetKey(KeyCode.DownArrow))
         {
-            vec.x = -0.5f;
+            rad = 2.0f;
         }
+        if(Input.GetKey(KeyCode.LeftArrow))
+        {
+            lad = -2.0f;
+        }
+        if(Input.GetKey(KeyCode.RightArrow))
+        {
+            lad = 2.0f;
+        }
+            // âÒì]çsóÒ
+        Matrix4x4 rotMatrix = Matrix4x4.Rotate(Quaternion.Euler(rad, 0, 0));
+
 
         // ïΩçsà⁄ìÆçsóÒ
         Matrix4x4 transMatrix = Matrix4x4.Translate(vec);
