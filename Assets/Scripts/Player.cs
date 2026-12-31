@@ -1,7 +1,7 @@
 
 using UnityEngine;
 
-public class Move : MonoBehaviour
+public class Player : MonoBehaviour
 {
     [SerializeField] private float speed = 0.5f;
     // ‰ñ“]Šp“x
@@ -12,6 +12,11 @@ public class Move : MonoBehaviour
     // ˆÊ’u
     private Vector3 position = Vector3.zero;
     public Matrix4x4 worldMatrix { get; set; } = Matrix4x4.identity;
+
+    //Ž‹–ìŠp
+    [SerializeField] private float viewAngle_ = 30.0f;
+    //Ž‹–ìŠp(ƒ‰ƒWƒAƒ“)
+    public float viewRadian { get => viewAngle_ * Mathf.Deg2Rad; }
 
     private void Start()
     {
